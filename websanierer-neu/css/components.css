@@ -502,7 +502,6 @@ html:has(.ww-study-dialog[open]) { overflow:hidden }
 .ww-heading em { font:inherit;font-style:normal;color:inherit;letter-spacing:inherit }
 .ww-steps-after { margin:var(--ww-s6) 0 0;max-width:33rem }
 #ablauf .ww-grid { align-items:start }
-.ww-dock.ww-hero-visible { visibility:hidden;opacity:0;pointer-events:none }
 @media (max-width:47.99rem) {
  .ww-header-end>.ww-btn span { display:none }
  .ww-header-end>.ww-btn { min-width:var(--ww-hit);padding-inline:var(--ww-s3) }
@@ -535,10 +534,6 @@ html:has(.ww-study-dialog[open]) { overflow:hidden }
 .hv-stage { display:block;position:relative;z-index:1;margin:-.62em 0 0;font-size:clamp(2.4rem,10.2vw,5rem) }
 .hv-phone { display:block;position:relative;width:clamp(11rem,calc((100svh - 16.5rem) * .462),18rem);padding:.4rem;border-radius:2.4rem;background:#050a18;box-shadow:0 0 0 1px #ffffff1f,0 30px 60px #00000080,0 0 90px #2563eb40 }
 /* Kontaktleiste fest im Einstieg (statt schwebender Leiste unten) */
-.hv-dock { position:relative;z-index:2;display:flex;gap:var(--ww-s2);align-items:center;width:min(100%,22rem);margin-top:var(--ww-s4);padding:var(--ww-s2);border-radius:var(--pill);background:var(--ww-surface);box-shadow:0 10px 30px #0006 }
-.hv-dock .ww-btn { flex:1;justify-content:center;min-height:var(--ww-hit) }
-.hv-mail { display:grid;place-items:center;flex:none;width:var(--ww-hit);height:var(--ww-hit);border-radius:50%;color:var(--ww-green) }
-.hv-mail svg { width:var(--ww-s5);height:var(--ww-s5) }
 .hv-btn { position:relative;z-index:2;width:min(100%,22rem);justify-content:center;min-height:var(--ww-control);margin-top:var(--ww-s4);background:#fff;color:var(--ww-ink);box-shadow:0 10px 30px #0006 }
 .hv-btn:hover { background:var(--ww-mint);color:var(--ww-ink) }
 .ww-main .hv-lead { margin:var(--ww-s6) auto var(--ww-s3);max-width:24rem;font-size:var(--ww-body);line-height:1.5;color:#ffffffd9 }

@@ -24,17 +24,6 @@ if (!reduced && 'IntersectionObserver' in window) {
 document.querySelectorAll('.ww-menu a').forEach(link => link.addEventListener('click', () => {
   link.closest('details').open = false;
 }));
-const dock = document.querySelector('.ww-dock');
-if (dock && 'IntersectionObserver' in window) {
-  // Schnellkontakt erst zeigen, wenn der Einstieg aus dem Bild ist.
-  const busy = new Set();
-  const sync = () => dock.classList.toggle('ww-hero-visible', busy.size > 0);
-  const watch = (target, ratio) => target && new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.intersectionRatio > ratio) busy.add(entry.target); else busy.delete(entry.target); });
-    sync();
-  }, { threshold: [0, ratio, 1] }).observe(target);
-  watch(hero, .35);
-}
 const team = document.querySelector('[data-tm]');
 if (team && 'IntersectionObserver' in window) {
   team.classList.add('tm-js');
