@@ -27,9 +27,10 @@ form?.addEventListener('submit', event => {
       return;
     }
   }
-  const message = 'Hallo, ich komme von Ihrer Website.' + (website
-    ? ` Ich möchte diese Seite verbessern: ${website}`
-    : ' Ich möchte über meine Website sprechen.');
+  // Beginnt mit „Hallo WebSanierer,“: daran erkennt der Bot Website-Besucher ohne Briefcode.
+  const message = website
+    ? `Hallo WebSanierer, ich möchte meine Website verbessern: ${website}`
+    : 'Hallo WebSanierer, ich möchte eine neue Website.';
   if (whatsappNumber) {
     window.location.assign(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
     return;
