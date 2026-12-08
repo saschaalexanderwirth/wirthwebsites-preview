@@ -18,7 +18,8 @@ form?.addEventListener('submit', event => {
     try {
       const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(entered) ? entered : `https://${entered}`);
       if (!['https:', 'http:'].includes(url.protocol) || !url.hostname.includes('.') || url.username || url.password || /\s/.test(entered)) throw new Error('Ungültige Website');
-      website = url.href;
+      // Lesbar wie eingegeben: ohne https:// und ohne Schrägstrich am Ende.
+      website = url.hostname + url.pathname.replace(/\/+$/, '') + url.search;
     } catch {
       input.setAttribute('aria-invalid', 'true');
       error.textContent = 'Bitte geben Sie eine Website wie www.mein-betrieb.de ein – oder lassen Sie das Feld frei.';
@@ -29,7 +30,7 @@ form?.addEventListener('submit', event => {
   }
   // Beginnt mit „Hallo WebSanierer,“: daran erkennt der Bot Website-Besucher ohne Briefcode.
   const message = website
-    ? `Hallo WebSanierer, ich möchte meine Website verbessern: ${website}`
+    ? `Hallo WebSanierer, hier ist meine Website: ${website}\nBitte erstellen Sie mir drei kostenlose Entwürfe.`
     : 'Hallo WebSanierer, ich möchte eine neue Website.';
   if (whatsappNumber) {
     window.location.assign(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
