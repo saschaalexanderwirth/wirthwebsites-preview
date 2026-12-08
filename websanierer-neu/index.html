@@ -22,8 +22,8 @@
 <link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/components.css?v=websanierer-2">
-<link rel="stylesheet" href="css/film.css?v=websanierer-3">
-<script type="module" src="js/studio.js?v=websanierer-3">
+<link rel="stylesheet" href="css/film.css?v=websanierer-4">
+<script type="module" src="js/studio.js?v=websanierer-4">
 </script>
 </head>
 <body class="ww-main ww-home">
@@ -104,7 +104,7 @@
 <div class="ww-container hv-grid">
 <h1 class="hv-h1"><span class="hv-l1">Eine Nachricht.</span> <span class="hv-l2">Eine neue Website.</span></h1>
 <div class="hv-stage"><figure class="hv-phone hv-film" id="film">
-<figcaption class="film-vh">So läuft es ab: Nachricht per WhatsApp senden und den Link zur alten Website schicken. Kurz darauf kommen drei kostenlose Entwürfe. Entwurf auswählen, Wünsche schreiben, hier ein neues Foto: Sie sehen eine Vorschau, mit JA wird die Änderung übernommen.</figcaption>
+<figcaption class="film-vh">So läuft es ab: Nachricht per WhatsApp senden und den Link zur alten Website schicken. Kurz darauf kommt der Link zu drei kostenlosen Entwürfen. Auf der Auswahlseite wird aus der alten Website der neue Entwurf. „Weiter zu WhatsApp“ antippen, Wunsch schicken, hier ein Foto: Sie bekommen eine Vorschau, mit JA wird die Änderung übernommen.</figcaption>
 <div class="film-schirm">
 <div class="film-buehne" id="film-buehne" data-szene="chat" aria-hidden="true">
 <div class="film-web">
@@ -112,40 +112,54 @@
 <div class="film-leiste"><span class="film-x"><svg viewBox="0 0 20 20" width="20" height="20" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><p><b>Vorschau</b><small>websanierer.de</small></p></div>
 <div class="film-seite">
 <div class="film-neu" id="film-neu"><img src="img/beispiel/neu-1-m.webp" width="780" height="1688" alt="" decoding="async"><img class="film-wunsch" id="film-wunsch" src="img/chat/wunsch-werkstatt.webp" width="702" height="527" alt="" decoding="async"></div>
-<div class="film-alt"><img src="img/beispiel/alt-m.webp" width="780" height="1688" alt="" decoding="async"></div>
-<div class="film-strahl"></div>
+<div class="film-ausw"><video id="film-video" muted playsinline preload="none" poster="img/film/auswahl-start.webp" width="600" height="1246"><source src="img/film/auswahl.mp4" type="video/mp4"></video><i class="film-ziel" id="film-ziel"></i></div>
 <div class="film-ring" id="film-ring"></div>
 </div>
 </div>
 <div class="film-chat">
 <div class="film-status">9:41<i></i></div>
-<div class="film-kopf"><svg viewBox="0 0 20 20" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><img src="img/assistent-160.webp" alt="" width="160" height="160" decoding="async"><p><b>WebSanierer</b><small>Digitaler Assistent</small></p></div>
+<div class="film-kopf"><svg viewBox="0 0 20 20" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><img src="img/assistent-2-160.webp" alt="" width="160" height="160" decoding="async"><p><b>WebSanierer</b><small>Digitaler Assistent</small></p></div>
 <div class="film-log" id="wa-log">
 <p class="film-tag">Heute</p>
 <div class="m ich" data-m="start">Hallo WebSanierer, ich möchte eine neue Website.<small>9:41 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
-<div class="m" data-m="frage">Hallo 👋 Schön, dass Sie da sind!
-Haben Sie schon eine Website? Dann schicken Sie mir einfach den Link.<small>9:41</small></div>
+<div class="m" data-m="frage">Hallo 👋 Schön, dass Sie da sind! Ich bin der digitale Assistent von WebSanierer.
+
+Haben Sie schon eine Website? Dann schicken Sie mir einfach den Link, zum Beispiel www.mein-betrieb.de.
+
+Noch keine Website? Dann schreiben Sie mir kurz den Namen und die Branche Ihres Betriebs.<small>9:41</small></div>
 <div class="m ich" data-m="link">www.atelier-musterholz.de<small>9:42 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
-<div class="m" data-m="danke">Danke! Wir bereiten jetzt <b>drei kostenlose Entwürfe</b> für Sie vor. Den Link bekommen Sie hier im Chat.<small>9:42</small></div>
-<p class="film-tag film-spaeter" data-m-tag="spaeter">Etwas später</p>
-<div class="m" data-m="live"><span class="film-karte"><img src="img/beispiel/neu-1-m.webp" alt="" decoding="async"><span><b>Atelier Musterholz</b><br>websanierer.de</span></span>Ihre drei Entwürfe sind fertig:
-<span class="link">websanierer.de/musterholz</span>
-Einfach ansehen und den schönsten auswählen.<small>10:30</small></div>
-<div class="m ich" data-m="wahl">Entwurf 1 gefällt mir.<small>10:32 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
+<div class="m" data-m="danke">Danke! Ich habe www.atelier-musterholz.de notiert 👍
+
+Wir bereiten jetzt drei kostenlose Entwürfe für Sie vor. Sobald sie fertig sind, bekommen Sie den Link hier im Chat.<small>9:42</small></div>
+<p class="film-tag film-spaeter">Etwas später</p>
+<div class="m" data-m="live">Drei Entwürfe für Atelier Musterholz sind fertig 🎨
+<span class="link">websanierer.de/w/musterholz</span>
+
+Schreiben Sie mir einfach 1, 2 oder 3.<small>10:30</small></div>
+<div class="m ich" data-m="wahl">Hallo WebSanierer, ich habe Entwurf 1 gewählt und möchte ihn weiter abstimmen. Code: websanierer-demo<small>10:32 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
+<div class="m" data-m="gewaehlt">Hier ist Ihr Entwurf 1 ✨
+<span class="link">websanierer.de/e/musterholz</span>
+
+Neue Öffnungszeiten, Urlaub, Fotos oder ein neues Design? Schreiben Sie mir Ihren Wunsch.<small>10:32</small></div>
+<div class="m" data-m="preis"><b>Was kostet es?</b>
+Erst einmal nichts.
+- 3 Tage frei testen, ohne Zahlungsdaten
+- Dann Zahlungsart hinterlegen, weitere 7 Tage kostenlos
+- Erst danach: einmalig 250 € und 25 € pro Monat<small>10:32</small></div>
 <div class="m ich m-foto" data-m="foto"><img src="img/chat/wunsch-werkstatt.webp" alt="" width="702" height="527" decoding="async">Bitte unser Werkstatt-Foto oben verwenden.<small>10:33 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
-<div class="m" data-m="vorschau">Vorschau:
-<span class="link">websanierer.de/vorschau/</span>
-Geändert: großes Foto oben
-Mit <b>JA</b> übernehmen.<small>10:33</small></div>
+<div class="m" data-m="vorschau">Ihre Vorschau für Entwurf 1: Titelbild ersetzt
+<span class="link">websanierer.de/v/musterholz</span>
+
+Antworten Sie mit <b>JA</b> zum Übernehmen oder RÜCKGÄNGIG zum Verwerfen.<small>10:33</small></div>
 <div class="m ich" data-m="ja">JA<small>10:34 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
-<div class="m" data-m="live2">Übernommen <svg class="ok-haken" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect width="16" height="16" rx="3.5" fill="currentColor"/><path d="M4.2 8.4l2.5 2.5L11.9 5.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span class="link">websanierer.de/musterholz</span>
-RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>10:34</small></div>
+<div class="m" data-m="live2">Erledigt ✅ Ihre Änderung ist in Entwurf 1 übernommen.
+<span class="link">websanierer.de/e/musterholz</span>
+
+Mit RÜCKGÄNGIG holen Sie die vorige Fassung zurück. Wenn alles passt, schreiben Sie „Fertig“.<small>10:34</small></div>
 <div class="tippt"><i></i><i></i><i></i></div>
 </div>
 <div class="film-fuss"><span class="film-eingabe" id="film-eingabe">Nachricht</span><i id="film-senden"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></i></div>
 </div>
-<div class="film-dock"><span class="film-wa"><svg width="24" height="24"><use href="#i-wa"/></svg>Weiter zu WhatsApp (1)</span><small>Variante 1 ausgewählt</small></div>
 <div class="film-tipp" id="film-tipp"></div>
 <p class="film-cap" id="film-cap"></p>
 </div>
@@ -192,7 +206,7 @@ RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>10:34</small></div>
 <p>Anderes Foto, neue Öffnungszeiten? Einfach schreiben. Unser Assistent zeigt Ihnen jede Änderung vorher als Vorschau.</p>
 <div class="tl-media tl-chat" aria-hidden="true">
 <p class="tl-b tl-out">Können Sie das Foto oben gegen unser Teamfoto tauschen?<small>10:12 <span class="tl-read">✓✓</span></small></p>
-<p class="tl-b tl-in"><img class="tl-ava" src="img/assistent-160.webp" width="160" height="160" alt="">Klar! Hier ist die Vorschau. Passt es so?<small>10:13</small></p>
+<p class="tl-b tl-in"><img class="tl-ava" src="img/assistent-2-160.webp" width="160" height="160" alt="">Klar! Hier ist die Vorschau. Passt es so?<small>10:13</small></p>
 <p class="tl-b tl-out">Passt 👍<small>10:14 <span class="tl-read">✓✓</span></small></p>
 </div>
 </div>
@@ -218,7 +232,7 @@ RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>10:34</small></div>
 <figure class="tm-photo"><picture><source type="image/webp" srcset="img/christian-hunger-720.webp"><img src="img/christian-hunger-720.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Christian Hunger, Geschäftsführer von WebSanierer"></picture></figure>
 <span class="tm-badge">Geschäftsführer · Ulm</span>
 <div class="tm-bubble" aria-hidden="true">
-<img src="img/assistent-160.webp" width="160" height="160" alt="">
+<img src="img/assistent-2-160.webp" width="160" height="160" alt="">
 <div><b>WebSanierer <i>online</i></b><span class="tm-typing"><i></i><i></i><i></i></span><span class="tm-msg">Schreiben Sie mir einfach. Christian kümmert sich um den Rest.</span></div>
 </div>
 </div>
@@ -239,7 +253,7 @@ RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>10:34</small></div>
 <div class="vg-glass"><span class="vg-sheen" aria-hidden="true"></span>
 <div class="vg-scroll" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar">
 <table class="vg-table">
-<thead><tr><th scope="col"><span class="vg-sr">Kriterium</span></th><th scope="col" class="vg-us"><span class="vg-brand"><img src="img/assistent-160.webp" width="160" height="160" alt="">WebSanierer</span></th><th scope="col">Agentur</th><th scope="col">Baukasten</th></tr></thead>
+<thead><tr><th scope="col"><span class="vg-sr">Kriterium</span></th><th scope="col" class="vg-us"><span class="vg-brand"><img src="img/assistent-2-160.webp" width="160" height="160" alt="">WebSanierer</span></th><th scope="col">Agentur</th><th scope="col">Baukasten</th></tr></thead>
 <tbody>
 <tr class="vg-lab" aria-hidden="true"><td colspan="3"><span>Kosten</span></td></tr>
 <tr class="vg-cost"><th scope="row">Kosten</th><td class="vg-us"><svg width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg>250 € einmalig<small>+ 25 €/Monat</small></td><td>1.500–4.000&nbsp;€<small>+ 50–200&nbsp;€ mtl.</small></td><td>Abo<small>+ Ihre Zeit</small></td></tr>
@@ -355,7 +369,7 @@ RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>10:34</small></div>
 <p>Für lokale Unternehmen wie Handwerk, Praxen, Kanzleien und Gastronomie. Entscheidend sind Ihr Angebot und die Menschen, die Sie erreichen möchten.</p>
 </details>
 <div class="ww-faq-mia">
-<div class="ww-faq-mia-copy"><img src="img/assistent-160.webp" width="160" height="160" alt=""><p><strong>Noch Fragen?</strong><span>Einfach per WhatsApp fragen.</span></p></div>
+<div class="ww-faq-mia-copy"><img src="img/assistent-2-160.webp" width="160" height="160" alt=""><p><strong>Noch Fragen?</strong><span>Einfach per WhatsApp fragen.</span></p></div>
 <a class="ww-btn ww-btn-primary" href="https://wa.me/4915231996720?text=Hallo%20WebSanierer%2C%20ich%20habe%20noch%20Fragen%3A%20"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg><span>Per WhatsApp fragen</span></a>
 </div>
 </div>
@@ -374,7 +388,7 @@ RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>10:34</small></div>
 </div>
 <div class="ww-contact-card ww-mia-entry">
 <div class="ww-mia">
-<img src="img/assistent-160.webp" width="160" height="160" alt="WebSanierer, digitaler Assistent">
+<img src="img/assistent-2-160.webp" width="160" height="160" alt="WebSanierer, digitaler Assistent">
 <p><b>WebSanierer</b>Digitaler Assistent</p><svg width="24" height="24" aria-hidden="true"><use href="#i-wa"/></svg>
 </div>
 <h3>Ihre Website. Ihre Wünsche.</h3>
