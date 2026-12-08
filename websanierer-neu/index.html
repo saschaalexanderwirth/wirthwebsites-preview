@@ -22,8 +22,8 @@
 <link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/components.css?v=websanierer-2">
-<link rel="stylesheet" href="css/film.css?v=websanierer-2">
-<script type="module" src="js/studio.js?v=websanierer-2">
+<link rel="stylesheet" href="css/film.css?v=websanierer-3">
+<script type="module" src="js/studio.js?v=websanierer-3">
 </script>
 </head>
 <body class="ww-main ww-home">
@@ -104,14 +104,14 @@
 <div class="ww-container hv-grid">
 <h1 class="hv-h1"><span class="hv-l1">Eine Nachricht.</span> <span class="hv-l2">Eine neue Website.</span></h1>
 <div class="hv-stage"><figure class="hv-phone hv-film" id="film">
-<figcaption class="film-vh">So läuft es ab: Aus der alten Website wird ein neuer Entwurf. Dann „Weiter zu WhatsApp“ antippen und absenden. Ein Wunsch genügt, hier ein neues Foto: Sie sehen eine Vorschau, mit JA wird die Änderung übernommen.</figcaption>
+<figcaption class="film-vh">So läuft es ab: Nachricht per WhatsApp senden und den Link zur alten Website schicken. Kurz darauf kommen drei kostenlose Entwürfe. Entwurf auswählen, Wünsche schreiben, hier ein neues Foto: Sie sehen eine Vorschau, mit JA wird die Änderung übernommen.</figcaption>
 <div class="film-schirm">
 <div class="film-buehne" id="film-buehne" data-szene="chat" aria-hidden="true">
 <div class="film-web">
 <div class="film-status">9:41<i></i></div>
 <div class="film-leiste"><span class="film-x"><svg viewBox="0 0 20 20" width="20" height="20" focusable="false"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><p><b>Vorschau</b><small>websanierer.de</small></p></div>
 <div class="film-seite">
-<div class="film-neu" id="film-neu"><img src="img/beispiel/neu-1-m.webp" width="780" height="1688" alt="" decoding="async"><img class="film-wunsch" id="film-wunsch" src="img/chat/farbwand-334.webp" width="334" height="220" alt="" decoding="async"></div>
+<div class="film-neu" id="film-neu"><img src="img/beispiel/neu-1-m.webp" width="780" height="1688" alt="" decoding="async"><img class="film-wunsch" id="film-wunsch" src="img/chat/wunsch-werkstatt.webp" width="702" height="527" alt="" decoding="async"></div>
 <div class="film-alt"><img src="img/beispiel/alt-m.webp" width="780" height="1688" alt="" decoding="async"></div>
 <div class="film-strahl"></div>
 <div class="film-ring" id="film-ring"></div>
@@ -122,23 +122,25 @@
 <div class="film-kopf"><svg viewBox="0 0 20 20" focusable="false"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><img src="img/assistent-160.webp" alt="" width="160" height="160" decoding="async"><p><b>WebSanierer</b><small>Digitaler Assistent</small></p></div>
 <div class="film-log" id="wa-log">
 <p class="film-tag">Heute</p>
-<div class="m ich" data-m="start">Entwurf 1 gewählt – Code DEMO<small>9:41 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
-<div class="m" data-m="live"><span class="film-karte"><img src="img/beispiel/neu-1-m.webp" alt="" decoding="async"><span><b>Malerbetrieb Schmid</b><br>websanierer.de</span></span>Hallo! Hier ist der digitale Assistent von <b>WebSanierer</b>
-Ihr Website-Entwurf ist bereit: <span class="link">websanierer.de/schmid</span>
-
-<b>So einfach geht's:</b>
-1. Seite in Ruhe anschauen.
-2. Wünsche einfach hier schreiben, zum Beispiel ein anderes Foto oder neue Öffnungszeiten. Sie sehen jede Änderung vorher als Vorschau.
-3. <b>Entwürfe und Vorschau sind kostenlos.</b><small>9:41</small></div>
-<div class="m ich m-foto" data-m="foto"><img src="img/chat/farbwand-334.webp" alt="" width="334" height="220" decoding="async">Bitte dieses Foto unten verwenden.<small>9:42 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
+<div class="m ich" data-m="start">Hallo WebSanierer, ich möchte eine neue Website.<small>9:41 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
+<div class="m" data-m="frage">Hallo 👋 Schön, dass Sie da sind!
+Haben Sie schon eine Website? Dann schicken Sie mir einfach den Link.<small>9:41</small></div>
+<div class="m ich" data-m="link">www.atelier-musterholz.de<small>9:42 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
+<div class="m" data-m="danke">Danke! Wir bereiten jetzt <b>drei kostenlose Entwürfe</b> für Sie vor. Den Link bekommen Sie hier im Chat.<small>9:42</small></div>
+<p class="film-tag film-spaeter" data-m-tag="spaeter">Etwas später</p>
+<div class="m" data-m="live"><span class="film-karte"><img src="img/beispiel/neu-1-m.webp" alt="" decoding="async"><span><b>Atelier Musterholz</b><br>websanierer.de</span></span>Ihre drei Entwürfe sind fertig:
+<span class="link">websanierer.de/musterholz</span>
+Einfach ansehen und den schönsten auswählen.<small>10:30</small></div>
+<div class="m ich" data-m="wahl">Entwurf 1 gefällt mir.<small>10:32 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
+<div class="m ich m-foto" data-m="foto"><img src="img/chat/wunsch-werkstatt.webp" alt="" width="702" height="527" decoding="async">Bitte unser Werkstatt-Foto oben verwenden.<small>10:33 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
 <div class="m" data-m="vorschau">Vorschau:
 <span class="link">websanierer.de/vorschau/</span>
-Geändert: Foto unter dem Kopfbereich
-Mit <b>JA</b> übernehmen.<small>9:43</small></div>
-<div class="m ich" data-m="ja">JA<small>9:43 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
+Geändert: großes Foto oben
+Mit <b>JA</b> übernehmen.<small>10:33</small></div>
+<div class="m ich" data-m="ja">JA<small>10:34 <em><svg class="gelesen" viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" focusable="false"><path d="M1.5 6l3 3L11 1.8M7.5 8.4l.6.6L14.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></small></div>
 <div class="m" data-m="live2">Übernommen <svg class="ok-haken" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect width="16" height="16" rx="3.5" fill="currentColor"/><path d="M4.2 8.4l2.5 2.5L11.9 5.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span class="link">websanierer.de/schmid</span>
-RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>9:43</small></div>
+<span class="link">websanierer.de/musterholz</span>
+RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>10:34</small></div>
 <div class="tippt"><i></i><i></i><i></i></div>
 </div>
 <div class="film-fuss"><span class="film-eingabe" id="film-eingabe">Nachricht</span><i id="film-senden"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></i></div>
@@ -167,8 +169,8 @@ RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>9:43</small></div>
 <p>Schicken Sie uns per WhatsApp den Link zu Ihrer Website. Kein Link? Ein Foto Ihres Flyers reicht.</p>
 <div class="tl-media tl-chat" aria-hidden="true">
 <figure class="tl-b tl-out tl-link">
-<div class="tl-link-preview"><img src="img/beispiel/alt-m.webp" width="780" height="1688" alt="" loading="lazy"><figcaption><b>Malerbetrieb Schmid</b><span>Malerarbeiten in Ulm</span><span class="tl-link-domain">malerbetrieb-schmid.de</span></figcaption></div>
-<p class="tl-link-message">Hallo, hier ist meine Website:<br><span class="tl-url">https://malerbetrieb-schmid.de</span></p>
+<div class="tl-link-preview"><img src="img/beispiel/alt-m.webp" width="780" height="1688" alt="" loading="lazy"><figcaption><b>Atelier Musterholz</b><span>Tischlerei in Ulm</span><span class="tl-link-domain">atelier-musterholz.de</span></figcaption></div>
+<p class="tl-link-message">Hallo, hier ist meine Website:<br><span class="tl-url">https://atelier-musterholz.de</span></p>
 <small>9:41 <span class="tl-read">✓✓</span></small>
 </figure>
 </div>
@@ -200,7 +202,7 @@ RÜCKGÄNGIG stellt den vorigen Stand wieder her.<small>9:43</small></div>
 <div class="tl-body">
 <p>Testen Sie Ihre neue Website 10 Tage kostenlos: 3 Tage ganz ohne Zahlungsdaten, dann 7 Tage ohne Abbuchung. Danach entscheiden Sie in Ruhe.</p>
 <div class="tl-media tl-live" aria-hidden="true">
-<div class="tl-browser"><span class="tl-bar"><i></i><i></i><i></i><b>malerbetrieb-schmid.de</b></span><img src="img/beispiel/neu-1-d.webp" width="1440" height="900" alt="" loading="lazy"></div>
+<div class="tl-browser"><span class="tl-bar"><i></i><i></i><i></i><b>atelier-musterholz.de</b></span><img src="img/beispiel/neu-1-d.webp" width="1440" height="900" alt="" loading="lazy"></div>
 <span class="tl-badge"><b>Testphase</b>10 Tage kostenlos testen</span>
 </div>
 </div>

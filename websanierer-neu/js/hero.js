@@ -1,5 +1,6 @@
-/** Einstieg: Ablauf-Animation im Handy, derselbe Ablauf wie auf der Entwurfsseite (alte Website -> Entwurf ->
- *  „Weiter zu WhatsApp“ -> Chat -> Foto-Wunsch -> Vorschau -> JA). Läuft nur im sichtbaren Bereich und wiederholt
+/** Einstieg: Ablauf-Animation im Handy, so wie ihn ein Besucher der Startseite erlebt (WhatsApp-Nachricht ->
+ *  Link zur alten Website -> drei Entwürfe -> alte Website wird zum Entwurf -> „Weiter zu WhatsApp“ -> Foto-Wunsch ->
+ *  Vorschau -> JA). Läuft nur im sichtbaren Bereich und wiederholt
  *  sich; bei reduzierter Bewegung nur auf Knopfdruck. Styles über CSSOM, daher CSP-tauglich (style-src 'self'). */
 export function mountHero(film = document.getElementById('film')) {
   if (!film) return;
@@ -45,8 +46,8 @@ export function mountHero(film = document.getElementById('film')) {
   const zeige = m => { tippt.classList.remove('da'); m.classList.add('da'); };
   function zuruecksetzen() {
     buehne.classList.add('sofort', 'laeuft'); buehne.classList.remove('kopf-farbig', 'getauscht', 'gerollt');
-    szene('web'); buehne.dataset.wisch = 'vor';
-    log.querySelectorAll('.m').forEach(m => m.classList.remove('da'));
+    szene('chat'); buehne.dataset.wisch = 'vor';
+    log.querySelectorAll('.m, .film-spaeter').forEach(m => m.classList.remove('da'));
     tippt.classList.remove('da'); eingabe.textContent = 'Nachricht'; eingabe.classList.remove('voll');
     ring.classList.remove('an'); hinweis();
     void buehne.offsetWidth; buehne.classList.remove('sofort');
@@ -55,45 +56,69 @@ export function mountHero(film = document.getElementById('film')) {
     const id = ++lauf, weiter = () => id === lauf;
     laeuft = true; knopf.hidden = true;
     zuruecksetzen(); buehne.classList.remove('blende');
-    hinweis('', 'Vorher: eine typische alte Website', 'unten');
-    await warte(2000); if (!weiter()) return;
-    hinweis(); buehne.dataset.wisch = 'ja';
-    await warte(1700); if (!weiter()) return;
-    buehne.dataset.wisch = 'fertig'; buehne.classList.add('kopf-farbig');
-    hinweis('', 'Neu: Ihr Entwurf, schon fertig', 'unten');
-    await warte(1300); if (!weiter()) return;
-    buehne.classList.add('gerollt');
-    await warte(1700); if (!weiter()) return;
-    buehne.classList.remove('gerollt');
-    await warte(1300); if (!weiter()) return;
-    const dock = $('.film-wa');
-    szene('dock'); hinweis('1', '„Weiter zu WhatsApp“ antippen', 'oben');
-    await warte(1300); if (!weiter()) return;
-    tippen(dock);
-    await warte(650); if (!weiter()) return;
-    const vorlage = M.start.cloneNode(true); vorlage.querySelector('small').remove();
-    eingabe.textContent = vorlage.textContent.trim(); eingabe.classList.add('voll');
-    szene('chat'); hinweis('2', 'Nachricht ist fertig – nur senden');
-    await warte(1800); if (!weiter()) return;
+    const ab = m => { const k = m.cloneNode(true); k.querySelector('small').remove(); return k.textContent.trim(); };
+    // 1. Auf der Startseite einen Knopf antippen: WhatsApp öffnet sich mit fertiger Nachricht
+    szene('chat'); eingabe.textContent = ab(M.start); eingabe.classList.add('voll');
+    hinweis('1', 'Nachricht ist fertig – nur senden');
+    await warte(1900); if (!weiter()) return;
     tippen($('#film-senden'));
     await warte(300); if (!weiter()) return;
     eingabe.textContent = 'Nachricht'; eingabe.classList.remove('voll'); zeige(M.start);
-    await warte(600); if (!weiter()) return;
+    await warte(500); if (!weiter()) return;
     tippt.classList.add('da');
     await warte(1100); if (!weiter()) return;
-    zeige(M.live); hinweis('3', 'WebSanierer schickt Ihre Website');
-    await warte(3400); if (!weiter()) return;
-    hinweis('4', 'Wunsch schicken – hier ein Foto');
-    await warte(700); if (!weiter()) return;
-    zeige(M.foto);
-    await warte(1500); if (!weiter()) return;
+    zeige(M.frage); hinweis('2', 'Link zur alten Website schicken');
+    await warte(1700); if (!weiter()) return;
+    // Link eintippen
+    const url = ab(M.link); eingabe.classList.add('voll');
+    for (let i = 4; i <= url.length; i += 3) { eingabe.textContent = url.slice(0, i); await warte(70); if (!weiter()) return; }
+    eingabe.textContent = url;
+    await warte(400); if (!weiter()) return;
+    tippen($('#film-senden'));
+    await warte(300); if (!weiter()) return;
+    eingabe.textContent = 'Nachricht'; eingabe.classList.remove('voll'); zeige(M.link);
+    await warte(500); if (!weiter()) return;
     tippt.classList.add('da');
+    await warte(1000); if (!weiter()) return;
+    zeige(M.danke); hinweis('3', 'Drei kostenlose Entwürfe kommen');
+    await warte(2400); if (!weiter()) return;
+    $('.film-spaeter', log).classList.add('da');
+    await warte(500); if (!weiter()) return;
+    zeige(M.live);
+    await warte(2200); if (!weiter()) return;
+    tippen(M.live.querySelector('.link'));
+    await warte(450); if (!weiter()) return;
+    // 2. Die alte Website wird zum neuen Entwurf
+    hinweis(); szene('web');
+    await warte(500); if (!weiter()) return;
+    hinweis('', 'Vorher: Ihre alte Website', 'unten');
+    await warte(1700); if (!weiter()) return;
+    hinweis(); buehne.dataset.wisch = 'ja';
+    await warte(1600); if (!weiter()) return;
+    buehne.dataset.wisch = 'fertig'; buehne.classList.add('kopf-farbig');
+    hinweis('', 'Neu: Ihr Entwurf, schon fertig', 'unten');
+    await warte(2600); if (!weiter()) return;
+    // 3. Entwurf wählen und Wunsch schicken
+    const dock = $('.film-wa');
+    szene('dock'); hinweis('4', 'Entwurf wählen: „Weiter zu WhatsApp“', 'oben');
     await warte(1300); if (!weiter()) return;
-    zeige(M.vorschau); hinweis('5', 'Vorschau ansehen');
-    await warte(1500); if (!weiter()) return;
+    tippen(dock);
+    await warte(600); if (!weiter()) return;
+    szene('chat'); hinweis();
+    await warte(400); if (!weiter()) return;
+    zeige(M.wahl);
+    await warte(900); if (!weiter()) return;
+    hinweis('5', 'Wunsch schicken – hier ein Foto');
+    await warte(600); if (!weiter()) return;
+    zeige(M.foto);
+    await warte(1400); if (!weiter()) return;
+    tippt.classList.add('da');
+    await warte(1200); if (!weiter()) return;
+    zeige(M.vorschau);
+    await warte(1400); if (!weiter()) return;
     tippen(M.vorschau.querySelector('.link'));
     await warte(500); if (!weiter()) return;
-    buehne.classList.add('sofort', 'getauscht', 'gerollt'); void buehne.offsetWidth; buehne.classList.remove('sofort');
+    buehne.classList.add('sofort', 'getauscht'); void buehne.offsetWidth; buehne.classList.remove('sofort');
     szene('vorschau'); hinweis('', 'Vorschau – noch nicht online', 'unten');
     await warte(600); if (!weiter()) return;
     ring.classList.add('an');
@@ -106,7 +131,7 @@ export function mountHero(film = document.getElementById('film')) {
     tippt.classList.add('da');
     await warte(1000); if (!weiter()) return;
     zeige(M.live2);
-    await warte(2000); if (!weiter()) return;
+    await warte(1800); if (!weiter()) return;
     szene('online'); hinweis('ok', 'Fertig – das Foto ist online', 'unten');
     await warte(3200); if (!weiter()) return;
     laeuft = false;

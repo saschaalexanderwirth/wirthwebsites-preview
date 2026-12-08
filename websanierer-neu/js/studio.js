@@ -1,5 +1,5 @@
 /** Main-site behaviour. Presentation lives in tokens.css/components.css. */
-import { mountHero } from './hero.js';
+import { mountHero } from './hero.js?v=websanierer-3';
 import { mountTimeline } from './timeline.js';
 import { mountPortfolio } from './portfolio.js';
 import { mountScrollShots } from './scrollshot.js';

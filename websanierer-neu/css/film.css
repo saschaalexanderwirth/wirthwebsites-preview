@@ -28,7 +28,7 @@
 /* Website-Ebene: alte Seite liegt über dem neuen Entwurf und wird mit einem Lichtstrahl weggewischt */
 .film-web { position: absolute; inset: 0; z-index: 1; background: var(--surface); }
 .film-web > .film-status { background: var(--surface); color: var(--ink); transition: background-color .5s, color .5s; }
-.film-buehne.kopf-farbig .film-web > .film-status { background: #f8f3ec; color: #1d1d1b; }
+.film-buehne.kopf-farbig .film-web > .film-status { background: #211e18; color: #f6efe4; }
 .film-leiste { position: absolute; z-index: 3; top: 34px; left: 0; right: 0; height: 46px; display: flex; align-items: center; gap: 14px;
   padding: 0 16px; background: var(--soft); border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.25;
   opacity: 0; transition: opacity .3s; }
@@ -38,7 +38,7 @@
 .film-seite { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; overflow: hidden; background: #f6f1e9; transition: top .35s var(--out); }
 .film-neu { position: relative; width: 390px; transition: transform 1.5s var(--ease); }
 .film-neu > img { width: 390px; max-width: none; height: auto; }
-.film-neu > .film-wunsch { position: absolute; left: 21px; top: 561px; width: 337px; height: 253px; border-radius: 16px; object-fit: cover; opacity: 0; }
+.film-neu > .film-wunsch { position: absolute; left: 19.5px; top: 411.4px; width: 351px; height: 263.3px; border-radius: 16px; object-fit: cover; opacity: 0; }
 .film-buehne.getauscht .film-wunsch { opacity: 1; }
 .film-alt { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: var(--surface); clip-path: inset(0 0 0 0); }
 .film-alt > img { width: 100%; height: auto; max-width: none; }
@@ -48,8 +48,8 @@
 [data-wisch="ja"] .film-strahl { opacity: 1; transform: translateY(-816px); transition: transform 1.25s var(--ease), opacity .15s; }
 [data-wisch="fertig"] .film-alt { clip-path: inset(0 0 100% 0); }
 [data-wisch="fertig"] .film-strahl { transform: translateY(-816px); opacity: 0; transition: opacity .4s; }
-.film-ring { position: absolute; z-index: 3; left: 16px; width: 347px; height: 263px; border: 3px solid var(--glow); border-radius: 19px;
-  top: 446px; box-shadow: 0 0 0 4px var(--surface); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.film-ring { position: absolute; z-index: 3; left: 14.5px; width: 361px; height: 273.3px; border: 3px solid var(--glow); border-radius: 19px;
+  top: 406.4px; box-shadow: 0 0 0 4px var(--surface); opacity: 0; transition: opacity .3s; pointer-events: none; }
 .film-ring.an { opacity: 1; animation: film-puls 1.1s ease-in-out 2; }
 @keyframes film-puls { 50% { box-shadow: 0 0 0 9px var(--surface); } }
 
@@ -88,7 +88,7 @@
 .film-eingabe.voll { color: var(--wa-ink); }
 .film-fuss i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--wa-accent); color: var(--surface); }
 .film-fuss svg { width: 20px; height: 20px; }
-.film-buehne.laeuft .film-log .m:not(.da) { display: none; }
+.film-buehne.laeuft .film-log .m:not(.da), .film-buehne.laeuft .film-spaeter:not(.da) { display: none; }
 .film-buehne.laeuft .film-log .m.da { animation: film-rein .35s var(--out); }
 @keyframes film-rein { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 
