@@ -322,6 +322,8 @@ html:has(.ww-study-dialog[open]) { overflow:hidden }
 .ww-dock svg { width:var(--ww-s5);height:var(--ww-s5) }
 .ww-dock { transition:opacity var(--ww-wa-duration),visibility var(--ww-wa-duration) }
 .ww-dock.ww-chat-visible { visibility:hidden;opacity:0;pointer-events:none }
+/* Am PC etwas größer: der Knopf ist der wichtigste Kontaktweg, auf großen Bildschirmen wirkte er klein. */
+@media (min-width:48rem) { .ww-dock { bottom:var(--ww-s6);right:var(--ww-s6);padding:.625rem;gap:var(--ww-s3) }.ww-dock .ww-btn { min-height:3.75rem;padding:0 var(--ww-s8, 2rem);font-size:1.125rem;gap:var(--ww-s3) }.ww-dock .ww-btn svg { width:1.625rem;height:1.625rem }.ww-dock a:last-child { min-width:3.75rem;height:3.75rem }.ww-dock a:last-child svg { width:1.625rem;height:1.625rem } }
 .ww-legal-shell .legal { padding-top:var(--ww-s12);color:var(--ww-ink) }
 .ww-main .legal { overflow-wrap:anywhere }
 .ww-main .legal .todo { font-size:var(--ww-small);white-space:normal;overflow-wrap:anywhere;padding-inline:0;box-decoration-break:slice;-webkit-box-decoration-break:slice }

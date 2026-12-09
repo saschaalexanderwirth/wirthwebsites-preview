@@ -10,3 +10,4 @@ Nur als gekennzeichnetes Beispiel im animierten Handy, nie auf Kundenseiten.
 - `img/film/auswahl.mp4`, `img/film/auswahl-start.webp` – Bildschirmaufnahme der echten WebSanierer-Auswahlseite
   (Demo „Atelier Musterholz“), damit der Film genau zeigt, was Kunden nach dem Link sehen.
 - `img/assistent-2-160.webp` – Profilbild des WebSanierer-Bots (Freigabe Alexander, 08.12.2026).
+- `img/team/katja-240.webp`, `img/team/alexander-240.webp` – Teamfotos aus der bisherigen websanierer.de (`assets/team/*-s.jpg` auf `main`).
