@@ -542,6 +542,8 @@ html:has(.ww-study-dialog[open]) { overflow:hidden }
 .ww-main .hv-small { display:flex;align-items:center;justify-content:center;text-align:left;gap:var(--ww-s3);margin:0;font-size:var(--ww-small);color:#ffffffb3 }
 .hv-small img { width:2.25rem;height:2.25rem;border-radius:50%;object-fit:cover;object-position:50% 25% }
 @media (prefers-reduced-motion:no-preference) { .hv-l1,.hv-l2 { animation:hv-glanz 7s ease-in-out infinite }.hv-l2 { animation-delay:.25s } }
+/* Zweite Zeile wie auf der Entwurfsseite: kursiv, hellblau, Serifenschrift. */
+.hv-l2 { font-family:var(--ww-serif);font-style:italic;font-weight:400;font-size:.92em;letter-spacing:-.02em;background:none;color:#bfdbfe;-webkit-text-fill-color:#bfdbfe;animation:none!important }
 @keyframes hv-glanz { 0%,15% { background-position:100% 0 } 55%,100% { background-position:0 0 } }
 @media (min-width:48rem) { .hv { padding:6.5rem 0 var(--ww-s16) }.hv-h1,.hv-stage { font-size:clamp(3rem,5.4vw,4.75rem) }.hv-phone { width:clamp(13rem,calc((100svh - 19rem) * .462),20rem) } }
 
